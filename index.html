@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Te amo Key 💖</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: #000;
+        font-family: monospace;
+    }
+    #canvasText {
+        position: absolute;
+        color: #ff008c;
+        font-size: 12px;
+        opacity: 0.06;
+        pointer-events: none;
+    }
+    .center-text {
+        position: absolute;
+        top: 40%;
+        width: 100%;
+        text-align: center;
+        font-size: 4rem;
+        color: #ff1db8;
+        text-shadow: 0 0 10px #ff1db8, 0 0 30px #ff1db8;
+        pointer-events: none;
+    }
+    .heart {
+        font-size: 5rem;
+        cursor: pointer;
+        animation: glow 1.5s ease-in-out infinite;
+        pointer-events: auto;
+    }
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px #ff1db8, 0 0 20px #ff1db8; }
+        50% { text-shadow: 0 0 30px #ff1db8, 0 0 60px #ff1db8; }
+        100% { text-shadow: 0 0 10px #ff1db8, 0 0 20px #ff1db8; }
+    }
+    #mensajeOculto {
+        position: absolute;
+        bottom: 10%;
+        width: 100%;
+        text-align: center;
+        color: #ff1db8;
+        font-size: 1.8rem;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+        text-shadow: 0 0 10px #ff1db8;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="canvasText"></canvas>
+
+<div class="center-text">
+    Te amo Key<br><span id="heartBtn" class="heart">❤</span>
+</div>
+
+<div id="mensajeOculto">Sos lo mejor que me pasó en la vida 💞</div>
+
+<script>
+const canvas = document.getElementById("canvasText");
+const ctx = canvas.getContext("2d");
+
+const frase = "Te amo ";
+const fontSize = 16;
+let columns;
+let drops = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Math.floor(canvas.width / fontSize);
+    drops = Array(columns).fill(1);
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.fillStyle = "#ff1db8";
+    ctx.font = fontSize + "px monospace";
+    
+    for (let i = 0; i < drops.length; i++) {
+        ctx.fillText(frase, i * fontSize, drops[i] * fontSize);
+        
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.95) {
+            drops[i] = 0;
+        }
+        
+        drops[i]++;
+    }
+}
+setInterval(draw, 40);
+
+// Evento del corazón
+document.getElementById("heartBtn").addEventListener("click", () => {
+    document.getElementById("mensajeOculto").style.opacity = 1;
+});
+</script>
+
+</body>
+</html>
